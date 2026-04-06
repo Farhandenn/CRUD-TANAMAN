@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Data Tanaman</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Form Ubah Data Tanaman</h1>
+
+  <form id="formUbah">
+
+    <label>Nama Tanaman</label>
+    <input type="text" id="nama_tanaman" required>
+
+    <label>Warna</label>
+    <input type="text" id="warna" required>
+
+    <label>Jenis</label>
+    <select id="jenis" required>
+      <option value="Kayu">Kayu</option>
+      <option value="Perdu">Perdu</option>
+      <option value="Herbal">Herbal</option>
+    </select>
+
+    <button type="submit">Simpan</button>
+    <br><br>
+    <a href="daftar.html">Daftar Data Tanaman</a>
+
+  </form>
+</div>
+
+<script type="module">
+import { ambildatatanaman, ubahtanaman } from './main.js';
+
+// ambil id dari URL
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+
+// ambil data dari firestore
+const data = await ambildatatanaman(id);
+
+// isi form
+document.getElementById('nama_tanaman').value = data.nama_tanaman;
+document.getElementById('warna').value = data.warna;
+document.getElementById('jenis').value = data.jenis;
+
+// submit update
+const form = document.getElementById('formUbah');
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  ubahtanaman(id);
+});
+</script>
+
+</body>
+</html>
