@@ -29,9 +29,8 @@ const db = getFirestore(app)
 // COLLECTION
 const tanamanCollection = collection(db, "tanaman")
 
-// ======================
+
 // TAMPILKAN DATA
-// ======================
 export async function daftartanaman() {
   const snapshot = await getDocs(tanamanCollection)
   const tabel = document.getElementById("tabelData")
@@ -91,9 +90,8 @@ export async function daftartanaman() {
   })
 }
 
-// ======================
+
 // TAMBAH DATA
-// ======================
 export async function tambahtanaman() {
   const nama_tanaman = document.getElementById("nama_tanaman").value
   const warna = document.getElementById("warna").value
@@ -108,30 +106,22 @@ export async function tambahtanaman() {
   window.location.href = "daftar.html"
 }
 
-// ======================
 // HAPUS DATA
-// ======================
 export async function hapustanaman(id) {
   await deleteDoc(doc(db, "tanaman", id))
   await daftartanaman()
 }
 
-// ======================
+
 // AMBIL DATA (EDIT)
-// ======================
+
 export async function ambildatatanaman(id) {
   const snap = await getDoc(doc(db, "tanaman", id))
   return snap.data()
   tombolEdit.href = "edit.html?id=" + id
 }
 
-
-
-
-
-// ======================
 // UPDATE DATA
-// ======================
 export async function ubahtanaman(id) {
   const nama_tanaman = document.getElementById("nama_tanaman").value
   const warna = document.getElementById("warna").value
