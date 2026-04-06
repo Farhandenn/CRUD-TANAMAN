@@ -90,7 +90,6 @@ export async function daftartanaman() {
   })
 }
 
-
 // TAMBAH DATA
 export async function tambahtanaman() {
   const nama_tanaman = document.getElementById("nama_tanaman").value
@@ -111,7 +110,6 @@ export async function hapustanaman(id) {
   await deleteDoc(doc(db, "tanaman", id))
   await daftartanaman()
 }
-
 
 // AMBIL DATA (EDIT)
 
