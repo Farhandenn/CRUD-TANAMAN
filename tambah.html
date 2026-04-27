@@ -1,49 +1,55 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tambah Data Tanaman</title>
-  <link rel="stylesheet" href="style.css"/>
+  <title>tambah tanaman</title>
+  
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-<div class="container">
-  <h1>Form Tambah Data Tanaman</h1>
-
-  <form id="formTambah">
+  <div class="container">
+    <h1>form tambah tanaman</h1>
+    
+    <form id="formtambah">
+      <label>tanaman</label>
+      <input type="text" id="namatanaman" />
       
-    <label>Nama Tanaman</label>
-    <input type="text" id="nama_tanaman" required>
-
-    <label>Warna</label>
-    <input type="text" id="warna" required>
-
-    <label>Jenis</label>
-    <select nama="text" id="jenis" required>
-    <option value="perdu">perdu</option>
-    <option value="kayu">kayu</option>
-    <option value="herbal">herbal</option>
-    </select>
-
-    <button type="submit">Simpan</button>
-
-  </form>
-
-  <a href="daftar.html">Daftar Data Tanaman</a>
-</div>
-
-<script type="module">
-  import { tambahtanaman } from './main.js';
-
-  const formTambah = document.getElementById('formTambah');
-
-  formTambah.addEventListener('submit', function(e) {
-    e.preventDefault();
-    tambahtanaman();
-  });
+      <label>warna</label>
+      <input type="text" id="warna">
+      
+      
+      <label>jenis</label>
+      <input type="text" id="jenis">
+      <select id="jenis">
+        <option value="perdu">perdu</option>
+        <option value="kayu">kayu</option>
+        <<option value="herbal">herbal</option>
+      </select>
+      
+      <button id="tombolSimpan" type="submit">Simpan</button>
+    </form>
+    
+    <a href="daftar.html">daftar tanaman</a>
+  </div>
   
-</script>
+  <script type="module">
+    import { tambahtanaman } from './main.js'
+    
+    // mengirimkan data tanaman dari form
+    const formtambah = document.getElementById('formtambah')
+    
+    // event ketika form disubmit (dikirim)
+    formtambah.addEventListener('submit', function(e) {
+      // mencegah reload halaman
+      e.preventDefault()
+      
+      // eksekusi fungsi tambah data tanaman
+      tambahtanaman()
+    })
+  </script>
 </body>
+
 </html>

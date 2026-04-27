@@ -1,39 +1,40 @@
- <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daftar tanaman</title>
+<!DOCTYPE html>
+<html>
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <h1>Daftar tanaman</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>daftar tanaman</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
 
-    <a href="index.html">Beranda</a>
+<body>
+  <h1>daftar tanaman</h1>
+  
+  <a href="index.html">kembali ke index</a>
+  
+  <div class="container">
+    <a href="tambah.html" class="button">tambah tanaman</a>
+    <table>
+      <thead>
+        <tr>
+          <th>no</th>
+          <th>nama tanaman</th>
+          <th>warna</th>
+          <th>jenis</th>
+          <th>aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelData"></tbody>
+    </table>
+  </div>
 
-    <div class="container">
-      <a href="tambah.html" class="button">tambah tanaman</a>
-      <table>
-        <thead>
-          <tr>
-            <th>no</th>
-            <th>nama tanaman</th>
-            <th>warna</th>
-            <th>jenis</th>
-            <th>aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tabelData"></tbody>
-      </table>
-    </div>
-
-    <script type="module">
-      import { daftartanaman } from './main.js'
-
-      // eksekusi fungsi menampilkan daftar barang
-      daftartanaman()
-      
-    </script>
+  <script type="module">
+    import { daftartanaman } from './main.js'
+    
+    // eksekusi fungsi menampilkan tanaman
+    daftartanaman()
+  </script>
   </body>
 </html>

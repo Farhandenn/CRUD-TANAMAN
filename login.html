@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>login</title>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <form>
+    
+    <label for="Username">Username</label>
+    <input type="text" id="Username" />
+    
+    <label for="Password">password</label>
+    <input type="password" id="Password">
+    <button type="submit">login</button>
+  </form>
+  <div id="status"></div>
+  
+  <script type="module">
+    import { login } from './main.js'
+    
+    const form = document.querySelector('form')
+    const statusDiv = document.getElementById('status')
+    
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      
+      const Username = document.getElementById('Username').value
+      const Password = document.getElementById('Password').value
+      
+      await login(Username, Password)
+    })
+  </script>
+</body>
+
+</html>

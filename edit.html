@@ -1,61 +1,61 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
+
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Edit Data Tanaman</title>
-  <link rel="stylesheet" href="style.css"/>
+  <title>edit tanaman</title>
+  
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-<div class="container">
-  <h1>Form Ubah Data Tanaman</h1>
-
-  <form id="formUbah">
-
-    <label>Nama Tanaman</label>
-    <input type="text" id="nama_tanaman" required>
-
-    <label>Warna</label>
-    <input type="text" id="warna" required>
-
-    <label>Jenis</label>
-    <select id="jenis" required>
-      <option value="Kayu">Kayu</option>
-      <option value="Perdu">Perdu</option>
-      <option value="Herbal">Herbal</option>
-    </select>
-
-    <button type="submit">Simpan</button>
-    <br><br>
-    <a href="daftar.html">Daftar Data Tanaman</a>
-
-  </form>
-</div>
-
-<script type="module">
-import { ambildatatanaman, ubahtanaman } from './main.js';
-
-// ambil id dari URL
-const params = new URLSearchParams(window.location.search);
-const id = params.get('id');
-
-// ambil data dari firestore
-const data = await ambildatatanaman(id);
-
-// isi form
-document.getElementById('nama_tanaman').value = data.nama_tanaman;
-document.getElementById('warna').value = data.warna;
-document.getElementById('jenis').value = data.jenis;
-
-// submit update
-const form = document.getElementById('formUbah');
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-  ubahtanaman(id);
-});
-</script>
-
+  <div class="container">
+    <h1>form tambah tanaman</h1>
+    
+    <form id="formubah">
+      <label>nama tanaman</label>
+      <input type="text" id="namatanaman">
+      
+      <label>warna</label>
+      <input type="text" id="warna">
+      
+      <label>jenis</label>
+      <input type="text" id="jenis">
+      
+      <button id="tombol" type="submit">simpan</button>
+      <br><br>
+      <a href="daftar.html">daftar tanaman</a>
+    </form>
+  </div>
+  
+  <script type="module">
+    import { ambiltanaman, ubahtanaman } from './main.js'
+    
+    // mengambil id dari url
+    const urlparams = new URLSearchParams(window.location.search)
+    const idtanaman = urlparams.get('id')
+    
+    // mengambil data tanaman
+    const tanaman = await ambiltanaman(idtanaman)
+    
+    // mengisi form
+    document.getElementById('namatanaman').value = tanaman.namatanaman
+    document.getElementById('warna').value = tanaman.warna
+    document.getElementById('jenis').value = tanaman.jenis
+    
+    //menyimpan data tanaman yang sudah diketik
+    const formubah = document.getElementById('formubah')
+    formubah.addEventListener('submit', function(e) {
+      e.preventDefault()
+      
+      const namatanaman = document.getElementById('namatanaman').value
+      const warna = document.getElementById('warna').value
+      const jenis = document.getElementById('jenis').value
+      
+      ubahtanaman(idtanaman, namatanaman, warna, jenis)
+    })
+  </script>
 </body>
+
 </html>
